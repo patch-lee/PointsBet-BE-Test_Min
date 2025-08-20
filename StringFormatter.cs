@@ -16,19 +16,44 @@ namespace PointsBet_Backend_Online_Code_Test
     {
 
         //Code to improve
-        public static string ToCommaSepatatedList(string[] items, string quote)
+        public static string ToCommaSeparatedList(string[] words, string quote)
         {
-            StringBuilder qry = new StringBuilder(string.Format("{0}{1}{0}", quote, items[0]));
-
-            if (items.Length > 1)
+            // Can progress 0 length
+            if (words == null)
             {
-                for (int i = 1; i < items.Length; i++)
+                throw new ArgumentException("Words cannot be null", nameof(words));
+            }
+
+            // Need to check with business, if empty string is acceptable (e.g. "") since this still works even the value is null.
+            // if (String.IsNullOrEmpty(value))
+            // {
+            //     throw new ArgumentException("Quote cannot be null or empty", nameof(quote));
+            // }
+
+            // Use StringBuilder for better performance, memory usage, and long string concatenation.
+            StringBuilder sBuilder = new StringBuilder();
+
+            for (int i = 0; i < words.Length; i++)
+            {
+                string value = words[i];
+
+                // Assuming can accept null or empty, need to check with business.
+                // if (String.IsNullOrEmpty(value))
+                // {
+                //     continue;
+                // }
+
+                // Add formatted value
+                sBuilder.AppendFormat("{0}{1}{0}", quote, value);
+
+                // If not last, add comma
+                if (i < words.Length - 1)
                 {
-                    qry.Append(string.Format(", {0}{1}{0}", quote, items[i]));
+                    sBuilder.Append(", ");
                 }
             }
 
-            return qry.ToString();
+            return sBuilder.ToString();
         }
     }
 }
